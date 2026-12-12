@@ -1,0 +1,81 @@
+[
+  {
+    "id": "pbc_gala_votos01",
+    "name": "gala_votos",
+    "type": "base",
+    "system": false,
+    "listRule": "",
+    "viewRule": "",
+    "createRule": "",
+    "updateRule": null,
+    "deleteRule": null,
+    "fields": [
+      {
+        "id": "text3208210256",
+        "name": "id",
+        "type": "text",
+        "system": true,
+        "primaryKey": true,
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 15,
+        "max": 15,
+        "pattern": "^[a-z0-9]+$",
+        "autogeneratePattern": "[a-z0-9]{15}"
+      },
+      {
+        "id": "text_gala_votante",
+        "name": "votante",
+        "type": "text",
+        "system": false,
+        "required": true,
+        "hidden": false,
+        "presentable": true,
+        "min": 1,
+        "max": 40,
+        "pattern": "^[a-z0-9]+$",
+        "autogeneratePattern": ""
+      },
+      {
+        "id": "text_gala_categoria",
+        "name": "categoria",
+        "type": "text",
+        "system": false,
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 1,
+        "max": 60,
+        "pattern": "^[a-z0-9_]+$",
+        "autogeneratePattern": ""
+      },
+      {
+        "id": "text_gala_candidato",
+        "name": "candidato",
+        "type": "text",
+        "system": false,
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 1,
+        "max": 100,
+        "pattern": "",
+        "autogeneratePattern": ""
+      },
+      {
+        "id": "autodate_gala_created",
+        "name": "created",
+        "type": "autodate",
+        "system": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": false
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX `idx_gala_votos_votante_categoria` ON `gala_votos` (`votante`, `categoria`)"
+    ]
+  }
+]
