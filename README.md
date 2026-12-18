@@ -17,9 +17,9 @@ matias, pancho, diego, omar, javi, erick, gotigoti, joako, pato, dikson, lalo.
 > Si cambias el `id` de una categoría después de que la gente vote, sus votos dejan de contar para esa categoría. Cierra las categorías antes de pasar el link.
 
 ## 1. Crear la colección en PocketBase (una sola vez)
-1. Entra a `https://remindful-tanned-concierge.ngrok-free.dev/_/`
+1. Entra a `https://api.matiudev.cl/_/`
 2. **Settings → Import collections → Load from JSON file** y elige `pocketbase/gala_votos.json`.
-3. ⚠️ **Deja DESMARCADA la opción "Delete missing collections"**, que borraría las colecciones de tus otras apps (Thenics, etc.).
+3. ⚠️ **Deja DESMARCADA la opción "Delete missing collections"**, que borraría las colecciones de tus otras apps (nova, marvel, ganancia, etc.).
 4. Revisa que solo diga que se agrega `gala_votos` y confirma.
 
 ## 2. Publicado en Netlify

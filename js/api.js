@@ -19,7 +19,6 @@
         ...opciones,
         signal: ctrl.signal,
         headers: {
-          "ngrok-skip-browser-warning": "true",
           "Content-Type": "application/json",
           ...(opciones.headers || {}),
         },
@@ -29,7 +28,7 @@
     } finally {
       clearTimeout(t);
     }
-    // Si el teléfono está apagado, ngrok responde con una página HTML de error.
+    // Si el servidor está apagado, Cloudflare responde con una página HTML de error (502/530).
     const tipo = res.headers.get("content-type") || "";
     if (!tipo.includes("application/json")) throw new ServidorCaido();
     const cuerpo = await res.json();
