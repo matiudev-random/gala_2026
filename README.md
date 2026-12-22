@@ -8,7 +8,7 @@ Web estática (HTML + CSS + JS) para votar los premios de la gala. Guarda los vo
 
 ## Credenciales
 Email `<nombre>@gala2026.com`, contraseña `<nombre>2026`:
-matias, pancho, diego, omar, javi, erick, gotigoti, joako, pato, dikson, lalo.
+matias, pancho, diego, omar, javi, erick, gotigoti, joako, pato, dikson, lalo, shagy.
 
 ## Dónde se cambia cada cosa
 - Amigos y categorías: `js/data.js` (la última categoría es la gran final).

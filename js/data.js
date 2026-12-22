@@ -13,6 +13,7 @@ window.GALA_VOTANTES = [
   { id: "pato",     nombre: "Pato" },
   { id: "dikson",   nombre: "Dikson" },
   { id: "lalo",     nombre: "Lalo" },
+  { id: "shagy",    nombre: "Shagy" },
 ].map((v) => ({ ...v, email: `${v.id}@gala2026.com`, password: `${v.id}2026` }));
 
 
