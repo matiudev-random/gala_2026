@@ -20,7 +20,7 @@ window.GALA_VOTANTES = [
 // ─────────────────────────────────────────────────────────────
 //  CATEGORÍAS
 //  - id: solo minúsculas, números y "_" (no cambiarlo después de que voten)
-//  - nominados: todos los amigos; al votar no apareces tú mismo
+//  - nominados: todos los amigos; también puedes votar por ti mismo
 //  - la última del array es la gran final (Balón de Oro)
 // ─────────────────────────────────────────────────────────────
 const cat = (id, icono, titulo, subtitulo, extra = {}) => ({

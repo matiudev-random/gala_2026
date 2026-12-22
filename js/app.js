@@ -138,7 +138,7 @@
     const cabecera = cat.final
       ? `<div class="trofeo-wrap" style="width:150px;height:150px"><div class="rayos"></div><div class="balon" style="width:86px;height:86px"></div></div>`
       : `<div class="icono-cat">${cat.icono}</div>`;
-    const nominados = cat.candidatos.filter((n) => n !== usuario.nombre); // nadie se vota a sí mismo
+    const nominados = cat.candidatos; // incluye a quien vota: se puede votar por uno mismo
     const tarjetas = nominados.map((n, j) => `
       <button class="candidato ${eleccion[cat.id] === n ? "elegido" : ""}" style="--i:${j}" data-nombre="${escapar(n)}">
         <span class="check">✓</span>
