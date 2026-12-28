@@ -1,36 +1,98 @@
-# Gala 2026 · Votaciones
+<p align="center">
+  <img src="./icon.svg" alt="Ícono de Gala 2026" width="96" />
+</p>
 
-Web estática (HTML + CSS + JS) para votar los premios de la gala. Guarda los votos en PocketBase (colección `gala_votos`).
+<h1 align="center">Gala 2026</h1>
 
-## Páginas
-- `index.html`: login y votación (cada amigo vota una sola vez).
-- `resultados.html`: la ceremonia, solo para `matias@gala2026.com`. Muestra quién votó y revela los ganadores uno a uno.
+<p align="center">Votación y ceremonia de premios para el grupo de la pichanga.</p>
 
-## Credenciales
-Email `<nombre>@gala2026.com`, contraseña `<nombre>2026`:
-matias, pancho, diego, omar, javi, erick, gotigoti, joako, pato, dikson, lalo, shagy.
+<p align="center">
+  <a href="https://gala2026-balondeoro.netlify.app/">Abrir la web</a> ·
+  <a href="#-características">Características</a> ·
+  <a href="#-correrlo-en-local">Correrlo en local</a>
+</p>
 
-## Dónde se cambia cada cosa
-- Amigos y categorías: `js/data.js` (la última categoría es la gran final).
-- URL del servidor: `js/config.js`.
+---
 
-> Si cambias el `id` de una categoría después de que la gente vote, sus votos dejan de contar para esa categoría. Cierra las categorías antes de pasar el link.
+## 📖 Descripción
 
-## 1. Crear la colección en PocketBase (una sola vez)
-1. Entra a `https://api.matiudev.cl/_/`
-2. **Settings → Import collections → Load from JSON file** y elige `pocketbase/gala_votos.json`.
-3. ⚠️ **Deja DESMARCADA la opción "Delete missing collections"**, que borraría las colecciones de tus otras apps (nova, marvel, ganancia, etc.).
-4. Revisa que solo diga que se agrega `gala_votos` y confirma.
+**Gala 2026** es una web para elegir los premios del año entre amigos, desde "La Muralla" hasta el **Balón de Oro**. Cada invitado vota desde su teléfono, y el día de la gala los ganadores se revelan uno a uno en pantalla grande.
 
-## 2. Publicado en Netlify
-- Web: <https://gala2026-balondeoro.netlify.app>
-- Panel: <https://app.netlify.com/projects/gala2026-balondeoro> (site id `ec14dfdf-b0f3-4bb9-ae41-1d5f81d21789`)
-- Se publica solo `index.html`, `resultados.html`, `css/` y `js/`, no este README ni `pocketbase/`. Después de cambiar algo hay que volver a publicar.
+**Estado:** en uso, para la gala de 2026.
 
-## Probar en local
-```powershell
+## ✨ Características
+
+- **Votación**: 18 categorías con todos los amigos como nominados. También puedes votar por ti.
+- **Una vez por persona**: el servidor no acepta dos votos en la misma categoría.
+- **Borrador**: si cierras la página antes de enviar, tus elecciones siguen ahí.
+- **Participación**: antes de empezar, el anfitrión ve quién ya votó.
+- **Ceremonia**: nominados, apertura del sobre, ganador con su conteo y palmarés final. Reconoce los empates.
+- **Servidor caído**: si no responde, la web lo explica y deja reintentar.
+
+## 🛠️ Hecho con
+
+| Parte | Tecnología |
+| --- | --- |
+| Web | HTML, CSS y JavaScript, sin frameworks |
+| Votos | PocketBase, colección `gala_votos` |
+| Publicación | Netlify |
+
+## 💻 Correrlo en local
+
+No hay nada que instalar. Clona el repo y sírvelo con cualquier servidor estático; este necesita **Node.js**:
+
+```bash
+git clone https://github.com/matiudev-random/gala_2026.git
+cd gala_2026
 npx http-server -p 5173 -c-1
 ```
 
-## Reiniciar votos (antes de la gala)
-En el panel de admin → colección `gala_votos` → selecciona todo → borrar.
+- **Votación**: http://localhost:5173
+- **Ceremonia**: http://localhost:5173/resultados.html (solo el anfitrión)
+
+> En local también se usa el servidor real: un voto enviado queda guardado de verdad.
+
+## ⚙️ Configuración
+
+| Qué cambiar | Dónde |
+| --- | --- |
+| Invitados y categorías | `js/data.js`. La última categoría es la gran final |
+| Servidor y anfitrión | `js/config.js` |
+
+> Define las categorías antes de compartir el enlace: si cambias el `id` de una, sus votos dejan de contar.
+
+El acceso está pensado para un grupo cerrado de amigos y se valida en el navegador: no protege los votos de alguien que sepa buscar. No uses esta base para una votación seria.
+
+## 🗄️ Base de datos
+
+La colección `gala_votos` guarda un registro por voto: `votante`, `categoria`, `candidato` y `created`. Por la API se puede leer y crear, pero no editar ni borrar.
+
+**Crearla, una sola vez:**
+
+1. Entra al panel de PocketBase y abre **Settings → Import collections → Load from JSON file**.
+2. Elige `pocketbase/gala_votos.json`.
+3. ⚠️ Deja **desmarcada** la opción **Delete missing collections**: borraría las colecciones de las otras apps.
+4. Revisa que solo se agregue `gala_votos` y confirma.
+
+**Reiniciar los votos:** en el panel, abre `gala_votos`, selecciona todo y borra. No se puede deshacer.
+
+## 🚢 Publicar
+
+Netlify publica cada cambio que llega a `main`.
+
+## 📁 Estructura
+
+```
+gala_2026/
+├── css/           # Estilos
+├── js/            # Votación, ceremonia, datos y conexión al servidor
+└── pocketbase/    # Definición de la colección de votos
+```
+
+Los datos del servidor compartido están en [mini-servidor-pocketbase.md](./mini-servidor-pocketbase.md).
+
+---
+
+<p align="center">
+  Hecho con ❤️ por <a href="https://matiudev.cl/">matiudev</a> · <a href="https://github.com/matiudev">GitHub</a>
+</p>
